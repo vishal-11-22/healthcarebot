@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: 0 auto; padding: 20px; }
+        .result { background: #f5f5f5; padding: 20px; border-radius: 5px; }
+        .serious { color: red; }
+        .mild { color: orange; }
+        .minor { color: green; }
+    </style>
+</head>
+<body>
+    <h1>Diagnosis Result</h1>
+    <div class="result">
+        <h2>{{ disease }} ({{ confidence }}% confidence)</h2>
+        <h3>Remedy:</h3>
+        <p>{{ remedy }}</p>
+        <h3>Severity:</h3>
+        <p class="{{ severity }}">{{ severity|upper }}</p>
+        {% if severity == "serious" %}
+            <p style="color: red;">⚠️ Consult a doctor immediately!</p>
+        {% endif %}
+    </div>
+    <a href="/">← Back</a>
+</body>
+</html>
